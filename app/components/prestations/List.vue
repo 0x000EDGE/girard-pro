@@ -18,15 +18,17 @@ const prestationsList = computed(() => {
         }"
     >
         <UPageGrid v-if="prestationsList.length">
-            <UPageCard
-            v-for="(prestation, index) in prestationsList"
-            :key="index"
-            variant="soft"
+            <Motion
+                v-for="(prestation, index) in prestationsList"
+                :initial="{ opacity: 0, transform: 'translateY(10px)' }"
+                :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
+                :transition="{ delay: 0.2 * index }"
+                :in-view-options="{ once: true }"
             >
-                <UPageFeature
-                    v-bind="prestation"
-                />
-            </UPageCard>
+                <UPageCard :key="index" variant="soft">
+                    <UPageFeature v-bind="prestation" />
+                </UPageCard>
+            </Motion>
         </UPageGrid>
     </UPageSection>
 </template>

@@ -6,6 +6,18 @@
 @theme static {
     --font-sans: "Public Sans", sans-serif;
     --font-serif: "Instrument Serif", serif;
+
+  --color-infrason-50: '#fef2f2',
+  --color-infrason-100: '#fee6e5',
+  --color-infrason-200: '#fccfcf',
+  --color-infrason-300: '#f9a8a9',
+  --color-infrason-400: '#f5777b',
+  --color-infrason-500: '#ec4751',
+  --color-infrason-600: '#d92538',
+  --color-infrason-700: '#b7192e',
+  --color-infrason-800: '#9f192f',
+  --color-infrason-900: '#83182d',
+  --color-infrason-950: '#490813',
 }
 
 :root {

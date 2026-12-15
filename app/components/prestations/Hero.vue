@@ -15,6 +15,7 @@ defineProps<{
             description: 'mx-0! text-left',
             links: 'justify-start',
         }"
+        :links="page.links"
     >
     </UPageHero>
 </template>

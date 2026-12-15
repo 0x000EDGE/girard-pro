@@ -1,15 +1,40 @@
 title: Prestations
 description: J'ai eu l'occasion de travailler sur de nombreux projets que ce soit en tant qu'ingénieur du son ou en tant qu'artiste. Chaque projet me passionne et je donne tout ce que je peux pour arriver à un résultat qui me rend fier et qui rend fier mes clients.
+links:
+    - label: Prendre contact
+      trailing-icon: i-lucide-file-text
+      to: https://tally.so/r/bZlXO2
+      target: "_blank"
+      color: primary
 prestations:
-    - title: Hello
-      description: Hello
-      icon: i-lucide-cog
-    - title: Hello
-      description: Hello
-      icon: i-lucide-cog
-    - title: Hello
-      description: Hello
-      icon: i-lucide-cog
-    - title: Hello
-      description: Hello
-      icon: i-lucide-cog
+    - title: Mixage
+      description: Mixage piste par piste d'une ou plusieurs tracks.
+      icon: i-lucide-sliders-vertical
+
+    - title: Mastering
+      description: Mastering d'une ou plusieurs tracks.
+      icon: i-lucide-disc-3
+
+    - title: Production
+      description: Production / composition musicale sur Ableton.
+      icon: i-lucide-music
+
+    - title: Enregistrement Studio
+      description: Enregistrement en studio avec du matériel professionnel.
+      icon: i-lucide-mic
+
+    - title: Prise de son plateau
+      description: Prise de son professionnelle pour projet cinéma.
+      icon: i-lucide-headphones
+
+    - title: Post-production
+      description: Mixage et édition du son d'un projet cinéma.
+      icon: i-lucide-film
+
+    - title: Photos d’évenements
+      description: Photographie d'évenements en tout genre.
+      icon: i-lucide-camera
+
+    - title: Projets artistiques
+      description: Autres projets artistiques (photographie pour visuels, etc...)
+      icon: i-lucide-sparkles

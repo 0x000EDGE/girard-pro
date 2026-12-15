@@ -13,7 +13,7 @@ cta:
           color: neutral
           variant: solid
           trailingIcon:
-          to: /
+          to: /prestations
 
 hero:
   image:

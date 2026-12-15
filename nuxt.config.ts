@@ -10,6 +10,21 @@ export default defineNuxtConfig({
         "nuxt-studio",
     ],
 
+    ui: {
+        theme: {
+            colors: [
+                "primary",
+                "secondary",
+                "info",
+                "success",
+                "warning",
+                "error",
+                "neutral",
+                "variantred",
+            ],
+        },
+    },
+
     devtools: {
         enabled: true,
     },

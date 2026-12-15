@@ -67,7 +67,7 @@ const createBadgeSchema = () =>
       leading: z.boolean().optional(),
       trailing: z.boolean().optional(),
       square: z.boolean().optional(),
-    }) satisfies ZodType<Partial<BadgeProps>>
+    })
 
 const createFeatureSchema = () =>
               z.object({
@@ -107,6 +107,7 @@ export default defineContentConfig({
             type: "page",
             source: "prestations.yml",
             schema: z.object({
+                links: z.array(createButtonSchema()),
                 prestations: z.array(createFeatureSchema())
             })
         }),
