@@ -12,6 +12,11 @@ export const navLinks: NavigationMenuItem[] = [
         to: "/projects",
     },
     {
+        label: "Prestations",
+        icon: "i-lucide-cog",
+        to: "/prestations",
+    },
+    {
         label: "Blog",
         icon: "i-lucide-file-text",
         to: "/blog",

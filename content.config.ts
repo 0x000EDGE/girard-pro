@@ -1,4 +1,6 @@
 import { defineCollection, defineContentConfig, z } from "@nuxt/content";
+import type { ZodType } from 'zod'
+import type { BadgeProps } from '@nuxt/ui'
 
 
 const createBaseSchema = () =>
@@ -44,16 +46,33 @@ const createTestimonialSchema = () =>
         author: createAuthorSchema(),
     });
 
-const createGearSchema = () =>
+const createLinksSchema = () =>
     z.object({
-        title: z.string(),
-        description: z.string(),
-        image: createImageSchema(),
-    });
+        label: z.string(),
+        color: z.string(),
+        variant: z.string(),
+        trailingIcon: z.string(),
+        to: z.string(),
+    })
+
+const createBadgeSchema = () =>
+    z.object({
+      label: z.union([z.string(), z.number()]).optional(),
+      color: z.enum(['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral']).optional(),
+      variant: z.enum(['solid', 'outline', 'soft', 'subtle']).optional(),
+      size: z.enum(['xs', 'sm', 'md', 'lg', 'xl']).optional(),
+      icon: z.string().optional(),
+      trailingIcon: z.string().optional(),
+      leadingIcon: z.string().optional(),
+      leading: z.boolean().optional(),
+      trailing: z.boolean().optional(),
+      square: z.boolean().optional(),
+    }) satisfies ZodType<Partial<BadgeProps>>
 
 export default defineContentConfig({
     collections: {
-        index: defineCollection({
+        /* PAGES */
+        accueil: defineCollection({
             type: "page",
             source: "index.yml",
             schema: z.object({
@@ -93,35 +112,20 @@ export default defineContentConfig({
             }),
         }),
         projects: defineCollection({
-            type: "data",
-            source: "projects/*.yml",
+            type: "page",
+            source: "projects.yml",
             schema: z.object({
-                title: z.string().nonempty(),
-                description: z.string().nonempty(),
-                image: z.string().nonempty().editor({ input: "media" }),
-                to: z.string().nonempty(),
-                badges: z.array(z.string()),
-                date: z.date(),
+                links: z.array(createButtonSchema()),
             }),
+        }),
+        prestations: defineCollection({
+            type: "page",
+            source: "prestations.yml",
+            schema: z.object({})
         }),
         blog: defineCollection({
             type: "page",
-            source: "blog/*.md",
-            schema: z.object({
-                minRead: z.number(),
-                date: z.date(),
-                image: z.string().nonempty().editor({ input: "media" }),
-                author: createAuthorSchema(),
-                badge: z.object({
-                    label: z.string(),
-                    color: z.string().default("primary"),
-                    variant: z.string().default("subtle"),
-                }),
-            }),
-        }),
-        pages: defineCollection({
-            type: "page",
-            source: [{ include: "projects.yml" }, { include: "blog.yml" }],
+            source: "blog.yml",
             schema: z.object({
                 links: z.array(createButtonSchema()),
             }),
@@ -133,7 +137,52 @@ export default defineContentConfig({
                 hero: z.object({
                     image: createImageSchema(),
                 }),
-                gears: z.array(createGearSchema()),
+                presentation: z.array(z.string()),
+                experience: createBaseSchema().extend({
+                    items: z.array(
+                        z.object({
+                            date: z.date(),
+                            position: z.string(),
+                            company: z.object({
+                                name: z.string(),
+                                url: z.string(),
+                                logo: z.string().editor({ input: "icon" }),
+                                color: z.string(),
+                            }),
+                        }),
+                    ),
+                }),
+                cta: createBaseSchema().extend({
+                    variant: z.string(),
+                    links: createLinksSchema()
+                })
+            }),
+        }),
+
+        /* DATAS */
+        listProjects: defineCollection({
+            type: "data",
+            source: "projects/*.yml",
+            schema: z.object({
+                title: z.string().nonempty(),
+                description: z.string().nonempty(),
+                image: z.string().nonempty().editor({ input: "media" }),
+                to: z.string().nonempty(),
+                badges: z.array(z.string()),
+                date: z.date(),
+            }),
+        }),
+
+        /* ARTICLES */
+        articles: defineCollection({
+            type: "page",
+            source: "articles/*.md",
+            schema: z.object({
+                minRead: z.number(),
+                date: z.date(),
+                image: z.string().nonempty().editor({ input: "media" }),
+                author: createAuthorSchema(),
+                badge: createBadgeSchema(),
             }),
         }),
     },

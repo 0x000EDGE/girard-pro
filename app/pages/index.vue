@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { translateAxis } from "motion-v";
 
-const { data: page } = await useAsyncData("index", () => {
-    return queryCollection("index").first();
+const { data: page } = await useAsyncData("accueil", () => {
+    return queryCollection("accueil").first();
 });
 if (!page.value) {
     throw createError({
@@ -90,7 +90,6 @@ useSeoMeta({
             }"
         >
             <LandingAbout :page />
-            <LandingWorkExperience :page />
         </UPageSection>
         <!--
         <LandingTestimonials :page />
