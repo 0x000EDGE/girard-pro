@@ -29,7 +29,6 @@ defineOgImage("Portfolio", { title, description });
 <template>
     <UPage v-if="page">
         <AboutHero :page />
-        <AboutExperience :page />
         <AboutCta :page />
     </UPage>
 </template>

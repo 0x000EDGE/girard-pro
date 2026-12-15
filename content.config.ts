@@ -125,20 +125,6 @@ export default defineContentConfig({
                     image: createImageSchema(),
                 }),
                 presentation: z.array(z.string()),
-                experience: createBaseSchema().extend({
-                    items: z.array(
-                        z.object({
-                            date: z.date(),
-                            position: z.string(),
-                            company: z.object({
-                                name: z.string(),
-                                url: z.string(),
-                                logo: z.string().editor({ input: "icon" }),
-                                color: z.string(),
-                            }),
-                        }),
-                    ),
-                }),
                 cta: createBaseSchema().extend({
                     variant: z.enum(["outline", "solid", "soft", "subtle", "naked"]).optional(),
                     links: z.array(createButtonSchema())

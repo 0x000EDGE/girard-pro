@@ -4,31 +4,6 @@ presentation:
     - Né dans le canton de Vaud et ayant grandi dans la campagne jurassienne, j’ai d’abord suivi un parcours technique avec un CFC d’informaticien et une maturité professionnelle. Très vite, l’envie de relier cette rigueur à ma passion pour le son m’a conduit à la SAE Institute, dans la filière Audio Production.
     - La musique fait partie de mon quotidien depuis tout petit. J’ai étudié la batterie pendant 10 ans et la guitare pendant 5 ans à l’École jurassienne et Conservatoire de musique (EJCM), avant d’apprendre la basse en autodidacte. En parallèle, j’ai découvert la production et la composition sur Ableton, ce qui m’a naturellement amené à écrire, composer et interpréter mes propres titres rap sous le nom de GRID.
     - Actuellement en Bachelor d’ingénieur du son à la SAE Institute, je continue de perfectionner mes compétences dans chaque domaine du métier pour gagner en expérience et donner vie à de nouveaux projets.
-experience:
-  title: Formation
-  items:
-    - position: Bachelor Audio Production
-      date: 2025 - Présent
-      company:
-        name: SAE Institute
-        logo: i-lucide-school
-        url: https://www.sae.edu/ch-ge/
-        color: '#FF9B00'
-    - position: Maturité Professionnelle
-      date: 2024 - 2025
-      company:
-        name: Divtec
-        logo: i-lucide-graduation-cap
-        url: https://www.divtec.ch
-        color: '#5949a1'
-    - position: CFC Informaticien
-      date: 2020 - 2024
-      company:
-        name: Divtec
-        logo: i-lucide-monitor-cog
-        url: https://www.divtec.ch
-        color: '#DE006B'
-
 cta:
     title: Contactez moi !
     description: C'est avec plaisir que vous pouvez faire appel a moi en cas de besoin pour différentes prestations
