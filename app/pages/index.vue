@@ -23,78 +23,8 @@ useSeoMeta({
 
 <template>
     <UPage v-if="page">
-        <UPageHero orientation="horizontal">
-            <template #title>
-                <Motion
-                    :initial="{
-                        opacity: 0,
-                        transform: 'translateX(-20px)',
-                    }"
-                    :animate="{
-                        opacity: 1,
-                        transform: 'translateX(0)',
-                    }"
-                    :transition="{
-                        duration: 0.6,
-                        delay: 0.1,
-                    }"
-                >
-                    {{ page.title }}
-                </Motion>
-            </template>
-
-            <template #description>
-                <Motion
-                    :initial="{
-                        opacity: 0,
-                        transform: 'translateX(-20px)',
-                    }"
-                    :animate="{
-                        opacity: 1,
-                        transform: 'translateX(0)',
-                    }"
-                    :transition="{
-                        duration: 0.6,
-                        delay: 0.3,
-                    }"
-                >
-                    {{ page.description }}
-                </Motion>
-            </template>
-            <template #default>
-                <Motion
-                    :initial="{
-                        opacity: 0,
-                        transform: 'translateX(20px)',
-                    }"
-                    :animate="{
-                        opacity: 1,
-                        transform: 'translateX(0)',
-                    }"
-                    :transition="{
-                        duration: 0.6,
-                        delay: 0.3,
-                    }"
-                >
-                    <img
-                        class=""
-                        :src="page.hero.image.src"
-                        :alt="page.hero.image.alt"
-                    />
-                </Motion>
-            </template>
-        </UPageHero>
-        <UPageSection
-            :ui="{
-                container: 'pt-0! lg:grid lg:grid-cols-2 lg:gap-8',
-            }"
-        >
-            <LandingAbout :page />
-        </UPageSection>
-        <!--
-        <LandingTestimonials :page />
-    <LandingBlog :page />
-    <LandingFAQ :page />
-    -->
+        <AccueilHero :page/>
+        <AccueilLatestProjects :page />
+        <AccueilLatestArticles :page />
     </UPage>
 </template>

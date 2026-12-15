@@ -22,7 +22,9 @@ useSeoMeta({
     description,
     ogDescription: description,
 });
-
 </script>
 
-<template>{{page}}</template>
+<template>
+    <PrestationsHero :page />
+    <PrestationsList :page />
+</template>

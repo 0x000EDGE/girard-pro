@@ -9,16 +9,6 @@ if (!page.value) {
         fatal: true,
     });
 }
-const { data: posts } = await useAsyncData("articles", () =>
-    queryCollection("articles").order("date", "DESC").all(),
-);
-if (!posts.value) {
-    throw createError({
-        statusCode: 404,
-        statusMessage: "blogs posts not found",
-        fatal: true,
-    });
-}
 
 const title = page.value?.seo?.title || page.value?.title;
 const description = page.value?.seo?.description || page.value?.description;
@@ -35,42 +25,7 @@ defineOgImage("Portfolio", { title, description });
 
 <template>
     <UPage v-if="page">
-        <UPageHero
-            :title="page.title"
-            :description="page.description"
-            :links="page.links"
-            :ui="{
-                title: 'mx-0! text-left',
-                description: 'mx-0! text-left',
-                links: 'justify-start',
-            }"
-        />
-        <UPageSection
-            :ui="{
-                container: 'pt-0!',
-            }"
-        >
-            <UBlogPosts orientation="vertical">
-                <Motion
-                    v-for="(post, index) in posts"
-                    :key="index"
-                    :initial="{ opacity: 0, transform: 'translateY(10px)' }"
-                    :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-                    :transition="{ delay: 0.2 * index }"
-                    :in-view-options="{ once: true }"
-                >
-                    <UBlogPost
-                        variant="outline"
-                        orientation="horizontal"
-                        :title="post.title"
-                        :description="post.description"
-                        :date="post.date"
-                        :badge="post.badge"
-                        :image="post.image"
-                        :to="post.path"
-                    />
-                </Motion>
-            </UBlogPosts>
-        </UPageSection>
+        <BlogHero :page/>
+        <BlogArticlesList :page/>
     </UPage>
 </template>

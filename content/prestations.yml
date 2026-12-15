@@ -1,2 +1,15 @@
-title: CACA
+title: Prestations
 description: J'ai eu l'occasion de travailler sur de nombreux projets que ce soit en tant qu'ingénieur du son ou en tant qu'artiste. Chaque projet me passionne et je donne tout ce que je peux pour arriver à un résultat qui me rend fier et qui rend fier mes clients.
+prestations:
+    - title: Hello
+      description: Hello
+      icon: i-lucide-cog
+    - title: Hello
+      description: Hello
+      icon: i-lucide-cog
+    - title: Hello
+      description: Hello
+      icon: i-lucide-cog
+    - title: Hello
+      description: Hello
+      icon: i-lucide-cog

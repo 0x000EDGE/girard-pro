@@ -69,6 +69,14 @@ const createBadgeSchema = () =>
       square: z.boolean().optional(),
     }) satisfies ZodType<Partial<BadgeProps>>
 
+const createFeatureSchema = () =>
+              z.object({
+                title: z.string(),
+                description: z.string().optional(),
+                icon: z.string().optional(),
+                to: z.string().optional()
+              })
+
 export default defineContentConfig({
     collections: {
         /* PAGES */
@@ -80,35 +88,12 @@ export default defineContentConfig({
                     image: createImageSchema(),
                 }),
                 about: createBaseSchema(),
-                experience: createBaseSchema().extend({
-                    items: z.array(
-                        z.object({
-                            date: z.date(),
-                            position: z.string(),
-                            company: z.object({
-                                name: z.string(),
-                                url: z.string(),
-                                logo: z.string().editor({ input: "icon" }),
-                                color: z.string(),
-                            }),
-                        }),
-                    ),
+                projects: createBaseSchema().extend({
+                    links: z.array(createButtonSchema())
                 }),
-                testimonials: z.array(createTestimonialSchema()),
-                blog: createBaseSchema(),
-                faq: createBaseSchema().extend({
-                    categories: z.array(
-                        z.object({
-                            title: z.string().nonempty(),
-                            questions: z.array(
-                                z.object({
-                                    label: z.string().nonempty(),
-                                    content: z.string().nonempty(),
-                                }),
-                            ),
-                        }),
-                    ),
-                }),
+                articles: createBaseSchema().extend({
+                    links: z.array(createButtonSchema())
+                })
             }),
         }),
         projects: defineCollection({
@@ -121,7 +106,9 @@ export default defineContentConfig({
         prestations: defineCollection({
             type: "page",
             source: "prestations.yml",
-            schema: z.object({})
+            schema: z.object({
+                prestations: z.array(createFeatureSchema())
+            })
         }),
         blog: defineCollection({
             type: "page",
@@ -153,8 +140,8 @@ export default defineContentConfig({
                     ),
                 }),
                 cta: createBaseSchema().extend({
-                    variant: z.string(),
-                    links: createLinksSchema()
+                    variant: z.enum(["outline", "solid", "soft", "subtle", "naked"]).optional(),
+                    links: z.array(createButtonSchema())
                 })
             }),
         }),
