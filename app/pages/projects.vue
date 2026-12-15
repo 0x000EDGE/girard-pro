@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const { data: page } = await useAsyncData("projects-page", () => {
-    return queryCollection("pages").path("/projects").first();
+const { data: page } = await useAsyncData("projects", () => {
+    return queryCollection("projects").first();
 });
 if (!page.value) {
     throw createError({
@@ -10,8 +10,8 @@ if (!page.value) {
     });
 }
 
-const { data: projects } = await useAsyncData("projects", () => {
-    return queryCollection("projects").all();
+const { data: projects } = await useAsyncData("listProjects", () => {
+    return queryCollection("listProjects").all();
 });
 
 const { global } = useAppConfig();

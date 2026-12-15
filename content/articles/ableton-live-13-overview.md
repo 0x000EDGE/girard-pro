@@ -1,18 +1,18 @@
 ---
 title: Ableton Live 13 - Premières impressions
-description: Premiers avis de la version 13 de Ableton Live 13 prévue pour début 2027
-date: 2026-11-19
-image: https://beta-ableton.imgix.net/media/i5pe2wzj/1-l13-stepseq-2.jpg?width=1920&v=1dd71decfb559b0&fit=crop&auto=compress,format
-badge: 
-    label: DAW
-    color: error
-    variant: subtle
 author:
-    name: Gwenaël Girard
-    description: Ingénieur du son
-    avatar:
-        src: authors/gwen.jpg
-        alt: Gwenaël Girard
+  name: Gwenaël Girard
+  description: Ingénieur du son
+  avatar:
+    src: authors/gwen.jpg
+    alt: Gwenaël Girard
+badge:
+  label: DAW
+  color: error
+  variant: subtle
+date: '2026-11-22'
+description: Premiers avis de la version 13 de Ableton Live 13 prévue pour début 2027
+image: https://beta-ableton.imgix.net/media/i5pe2wzj/1-l13-stepseq-2.jpg?width=1920&v=1dd71decfb559b0&fit=crop&auto=compress,format
 ---
 
 After years of starting each project with a blank Figma file, I finally took the plunge and created my own comprehensive design system. The process was both challenging and incredibly rewarding, and I wanted to share my approach for other designers considering the same journey.

@@ -27,12 +27,12 @@ defineProps<{
             >
                 <UPageCard
                     :key="index"
-                    :title="gear.title"
                     :description="gear.description"
                     variant="outline"
                     class="group"
                     :ui="{
                         wrapper: 'max-sm:order-last',
+                        header: 'mb-0 w-full'
                     }"
                 >
                     <img
@@ -40,6 +40,12 @@ defineProps<{
                         :alt="gear.image.alt"
                         class="object-cover w-full rounded-lg"
                     />
+                    <template #header>
+                        <div class="flex flex-1 justify-between">
+                            <div class="text-base text-pretty font-semibold text-highlighted">{{gear.title}}</div>
+                            <UBadge :color="gear.category === 'Son' ? 'info' : 'success'" variant="outline">{{gear.category}}</UBadge>
+                        </div>
+                    </template>
                 </UPageCard>
             </Motion>
         </UPageGrid>

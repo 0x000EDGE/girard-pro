@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const { data: page } = await useAsyncData("blog-page", () => {
-    return queryCollection("pages").path("/blog").first();
+const { data: page } = await useAsyncData("blog", () => {
+    return queryCollection("blog").path("/blog").first();
 });
 if (!page.value) {
     throw createError({
@@ -9,8 +9,8 @@ if (!page.value) {
         fatal: true,
     });
 }
-const { data: posts } = await useAsyncData("blogs", () =>
-    queryCollection("blog").order("date", "DESC").all(),
+const { data: posts } = await useAsyncData("articles", () =>
+    queryCollection("articles").order("date", "DESC").all(),
 );
 if (!posts.value) {
     throw createError({
@@ -60,10 +60,14 @@ defineOgImage("Portfolio", { title, description });
                     :in-view-options="{ once: true }"
                 >
                     <UBlogPost
-                        variant="naked"
+                        variant="outline"
                         orientation="horizontal"
+                        :title="post.title"
+                        :description="post.description"
+                        :date="post.date"
+                        :badge="post.badge"
+                        :image="post.image"
                         :to="post.path"
-                        v-bind="post"
                     />
                 </Motion>
             </UBlogPosts>
